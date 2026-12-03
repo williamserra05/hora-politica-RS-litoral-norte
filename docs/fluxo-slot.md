@@ -3,6 +3,23 @@
 **Fuso:** America/Sao_Paulo. **Grade:** 06h, 08h, 10h, 12h, 14h, 16h, 18h, 20h, 22h.
 **Modo:** publicar sozinho, com HOLD em qualquer dúvida. Sem etapa de aprovação humana prévia.
 
+## Passo 0 — Checar o robô antigo (antiduplicação, antes de tudo)
+
+Antes de pesquisar qualquer pauta, leia no repositório do portal
+`williamserra05/litoral-norte-em-foco`:
+`public/automation/hora-politica-status.json` e
+`public/automation/slot-ledger.json`.
+
+- Se o robô antigo do GitHub já preparou uma matéria para o slot de
+  hoje (mesma data + horário, ex.: `2026-12-03|06:00`), **USE essa
+  matéria e NÃO crie uma segunda** — publique as redes a partir dela
+  e registre o fato no log.
+- O workflow antigo (`.github/workflows/hora-politica-auto.yml`) deve
+  ficar **desligado** pelo responsável na interface do GitHub
+  (Actions > workflow > Disable workflow); o Muse não consegue
+  editá-lo. Esta checagem existe para o período de transição e para
+  qualquer reativação acidental.
+
 ## Passo 1 — Descobrir
 
 - Pesquisar pautas atuais de interesse público no Litoral Norte (Balneário Pinhal, Cidreira, Palmares do Sul, Balneário Quintão, Tramandaí, Osório, Magistério).
@@ -52,11 +69,33 @@ Se qualquer um bater: **não publicar novamente**. Registrar `HOLD` com motivo `
 
 Publicar e confirmar **cada canal separadamente** (portal, Facebook, Instagram). Registrar uma linha por canal em `estado/log-slots.csv`.
 
-### Passo do portal — PENDENTE (deploy não comprovado)
+### Passo do portal — publicar no formato PagesCMS
 
-- O portal https://horapoliticars.com.br está no ar, mas o deploy, o CMS e o caminho de publicação de matérias **não foram mapeados**.
-- Até a origem ser mapeada: **gerar o Markdown da matéria** (a partir de `templates/materia.md`) e **registrá-lo como pronto-para-publicar** — com `status: pronto-para-publicar` no frontmatter e o estado do canal `portal` como `PENDING` no log, com motivo `deploy/CMS não mapeado`.
-- **Não afirmar publicação ao vivo no portal** enquanto não houver evidência (URL da matéria publicada).
+- **Repositório do portal (verdadeiro, privado):**
+  `williamserra05/litoral-norte-em-foco`. O repositório público
+  `williamserra05/hora-politica-RS-litoral-norte` é só arquivo de
+  documentação do Muse v2 — **não é o portal**.
+- **Foto de capa:** enviar primeiro para `public/uploads/` no mesmo
+  repositório (o PagesCMS usa `public/uploads` como entrada e
+  `/uploads` como saída).
+- **Matéria:** criar o arquivo
+  `src/content/noticias/AAAA-MM-DD-slug.md`, no formato exato do
+  PagesCMS (`.pages.yml`): frontmatter com `title`, `subtitle`,
+  `status: published`, `date: AAAA-MM-DD`,
+  `publishAt: AAAA-MM-DDT<HH:MM>` (hora do slot, America/Sao_Paulo),
+  `category` (politica|cidades|cultura|entrevistas|videos|vozes),
+  `city` (da lista do `.pages.yml`), `author: Redação Hora Política`,
+  `image: /uploads/<arquivo-da-foto>`, `source: Hora Política`,
+  `featured`/`lead` conforme o caso, e o corpo em Markdown.
+  Ver `templates/materia.md`.
+- **Confirmar:** ler o arquivo de volta no repositório. O site
+  atualiza sozinho após o envio; conferir a página ao vivo alguns
+  minutos depois e registrar o link no log.
+- **Cópia:** gravar também uma cópia do Markdown em
+  `~/workspace/hora-politica/` e no repositório de documentação
+  `williamserra05/hora-politica-RS-litoral-norte` (arquivo, não portal).
+- **Não afirmar publicação ao vivo no portal** sem evidência
+  (arquivo confirmado + página ao vivo conferida).
 - Não alterar DNS, hospedagem, repositório ou deploy sem autorização e sem diagnóstico.
 
 ### Redes sociais (publicação direta via Muse)
@@ -78,4 +117,5 @@ Publicar e confirmar **cada canal separadamente** (portal, Facebook, Instagram).
 
 - Auditoria somente de leitura dos nove slots do dia, às 22h30 (America/Sao_Paulo).
 - Para cada slot: horário, canal, pauta/título, estado, hora efetiva, link/ID, erro/motivo, evidência consultada.
+- Conferir o portal no repositório `williamserra05/litoral-norte-em-foco` (últimas matérias em `src/content/noticias`, mais `public/automation/hora-politica-status.json` e `slot-ledger.json` — sinalizar se o robô antigo preparou algo para algum slot). Não usar o repositório público `williamserra05/hora-politica-RS-litoral-norte` como fonte do portal.
 - Resumo final: publicados, retidos, falhas, perdidos, sem evidência, duplicações detectadas, problemas recorrentes.

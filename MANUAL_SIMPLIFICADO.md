@@ -4,17 +4,32 @@
 **Derivado de:** Manual de Transferência Operacional v1.0 (03/12/2026)
 **Portal:** https://horapoliticars.com.br
 **Responsável editorial:** William Rondon Vieira (William Serra)
-**Repositório real e único:** `williamserra05/hora-politica-RS-litoral-norte`
+**Repositório do portal (verdadeiro, privado):** `williamserra05/litoral-norte-em-foco`
+**Repositório de documentação do Muse v2 (arquivo, não portal):** `williamserra05/hora-politica-RS-litoral-norte`
 
-> **Correção:** o manual v1.0 cita o repositório
-> `williamserra05/litoral-norte-em-foco`. Esse repositório **não
-> existe**. O repositório real é
-> `williamserra05/hora-politica-RS-litoral-norte`. Qualquer referência
-> ao repositório inexistente deve ser desconsiderada.
+> **Correção (03/12/2026, 20:27):** o manual v1.0 cita o repositório
+> `williamserra05/litoral-norte-em-foco`. Ele **existe sim** — é
+> privado, e o painel manual do portal (PagesCMS) edita exatamente
+> ele: https://app.pagescms.org/github/williamserra05/litoral-norte-em-foco/main
+> O repositório `williamserra05/hora-politica-RS-litoral-norte` é só o
+> arquivo público de documentação do Muse v2 — **não é o portal**.
+>
+> **Automação — só o Muse:** o workflow antigo do GitHub
+> (`.github/workflows/hora-politica-auto.yml`, em
+> `litoral-norte-em-foco`) deve ficar **desligado**. Quem desliga é o
+> responsável, na interface do GitHub (Actions > workflow > Disable
+> workflow) — o Muse não consegue editar arquivos de workflow
+> (o App do GitHub não tem essa permissão). Enquanto ele estiver
+> ligado, ele pode preparar a mesma matéria que o Muse e duplicar o
+> slot. Por isso cada slot começa checando
+> `public/automation/hora-politica-status.json` e
+> `public/automation/slot-ledger.json` nesse repositório: se o robô
+> antigo já preparou matéria para o slot, usa-se aquela e não se cria
+> uma segunda.
 >
 > **Metricool removido:** o Metricool foi retirado do fluxo. Não há
 > ponte externa de agendamento/publicação. A publicação social é feita
-> diretamente pelo Muse (Instagram/Facebook/Threads já conectados).
+> diretamente pelo Muse (Instagram/Facebook já conectados).
 > Ver `docs/sem-metricool.md`.
 
 ## 1. Identidade
@@ -66,7 +81,22 @@ A matéria deve conter: título objetivo, forte e fiel aos fatos; linha fina que
 
 **SEO:** título SEO claro; slug curto, legível e descritivo; meta description objetiva; categoria; município; tags relevantes; texto alternativo da imagem; imagem de compartilhamento; links internos pertinentes, sem inserir links não verificados. O SEO não pode distorcer o título jornalístico nem induzir clique enganoso.
 
-**Status do portal (bloqueio):** o caminho de publicação no portal (CMS, repositório, deploy) ainda não foi mapeado. Até lá, gerar o Markdown da matéria e registrá-lo como **pronto-para-publicar**, sem afirmar publicação ao vivo. Ver `docs/fluxo-slot.md`.
+**Publicação no portal (funcional desde 03/12/2026):** o portal é o
+repositório privado `williamserra05/litoral-norte-em-foco`, editado
+manualmente pelo PagesCMS. Publicar no portal = enviar a foto de capa
+para `public/uploads/` e a matéria em
+`src/content/noticias/AAAA-MM-DD-slug.md`, no formato exato do
+PagesCMS (`.pages.yml`): frontmatter com `title`, `subtitle`,
+`status: published`, `date`, `publishAt`, `category`
+(politica|cidades|cultura|entrevistas|videos|vozes), `city` (da lista
+do `.pages.yml`), `author: Redação Hora Política`,
+`image: /uploads/<arquivo>`, `source: Hora Política`,
+`featured`/`lead`, e o corpo em Markdown. O site atualiza sozinho
+após o envio; confirmar lendo o arquivo de volta e conferindo a
+página ao vivo. Ver `templates/materia.md` e `docs/fluxo-slot.md`.
+Uma cópia do Markdown também é guardada localmente e no repositório
+de documentação `williamserra05/hora-politica-RS-litoral-norte`
+(arquivo, não portal).
 
 ## 5. Legenda social — SEM URL externa
 
