@@ -1,2 +1,100 @@
-# hora-politica-RS-litoral-norte
-Portal de notícias Hora Política Litoral Norte
+# Hora Política — Automação simplificada (v2)
+
+**Versão:** 2.0 (simplificada) — 03/12/2026
+**Base:** Manual de Transferência Operacional v1.0 (03/12/2026)
+**Portal:** https://horapoliticars.com.br
+**Responsável editorial:** William Rondon Vieira (William Serra)
+**Repositório real e único:** `williamserra05/hora-politica-RS-litoral-norte`
+**Região:** Litoral Norte do Rio Grande do Sul — Balneário Pinhal, Cidreira, Palmares do Sul, Balneário Quintão, Tramandaí, Osório, Magistério e demais localidades do Litoral Norte.
+**Fuso:** America/Sao_Paulo
+
+> Correção em relação ao manual v1.0: o repositório citado lá,
+> `williamserra05/litoral-norte-em-foco`, **não existe**. O repositório
+> real é `williamserra05/hora-politica-RS-litoral-norte`.
+
+## Visão v2 — o que mudou
+
+O motor único da automação é o **Muse**. Não há Metricool, não há ponte
+externa de agendamento/publicação, não há serviço intermediário entre o
+Muse e os canais. A publicação social é feita diretamente pelo Muse nas
+contas já conectadas (Instagram, Facebook e Threads).
+
+O fluxo completo do manual v1.0 (10 etapas) foi condensado em 4 passos:
+
+| Passo | O que acontece |
+|---|---|
+| 1. Descobrir | Pesquisar pautas atuais de interesse público no Litoral Norte, priorizando fontes oficiais e veículos confiáveis. |
+| 2. Verificar | Abrir as fontes originais, confirmar datas, nomes, cargos e números; buscar 2ª fonte quando possível; decidir APROVAR ou HOLD. |
+| 3. Produzir | Redigir a matéria do portal, a legenda social e a arte 1080×1080; checar duplicação antes de publicar. |
+| 4. Publicar / Registrar | Publicar nos canais, confirmar com evidência (link/ID) e registrar o resultado nos logs de estado. |
+
+## Grade oficial
+
+Nove slots por dia, a cada 2 horas, fuso America/Sao_Paulo:
+
+**06h — 08h — 10h — 12h — 14h — 16h — 18h — 20h — 22h**
+
+- Publicações manuais **não** consomem, substituem, pausam, deslocam ou cancelam slots da automação.
+- Uma publicação manual só serve para evitar duplicação do mesmo conteúdo.
+- Reels, vídeos e produção audiovisual são fluxos separados e não usam estes slots.
+- Se não houver pauta segura para um slot, registre **HOLD** com o motivo. Nunca invente conteúdo para preencher horário.
+
+## Estados de slot
+
+| Estado | Significado |
+|---|---|
+| `PUBLISHED` | Publicação confirmada no canal, com evidência (link ou ID). |
+| `HOLD` | Não publicado por falta de pauta segura, fonte insuficiente ou decisão editorial. |
+| `HOLD_VISUAL` | Arte reprovada na inspeção visual (logo, marca-d'água, barra de apoio, foto ou legibilidade). |
+| `FAILED` | Tentativa executada e falhou, com erro identificável. |
+| `MISSED` | Horário passou sem execução ou sem publicação, após verificação. |
+| `PENDING` | Execução ainda não concluída. |
+| `NO_EVIDENCE` | Não há logs ou evidência suficiente para determinar o resultado. |
+
+Regras duras:
+
+- Nunca declarar `PUBLISHED` sem evidência concreta (link ou ID da publicação).
+- `NO_EVIDENCE` não é `PUBLISHED`.
+- Na dúvida factual ou visual, HOLD é preferível a publicar algo incorreto.
+
+## O que está funcional
+
+- **Motor Muse:** pesquisa, verificação, redação e publicação social direta (Instagram/Facebook/Threads conectados).
+- **Grade, estados e regras editoriais:** definidos e herdados do manual v1.0, documentados nesta base.
+- **Templates e logs:** prontos em `templates/` e `estado/` (ver estrutura abaixo).
+- **Auditoria diária 22h30:** rotina somente de leitura dos nove slots (ver `docs/fluxo-slot.md` e `MANUAL_SIMPLIFICADO.md`).
+
+## O que está bloqueado
+
+| Bloqueio | Detalhe |
+|---|---|
+| Portal ao vivo / deploy não comprovado | O portal https://horapoliticars.com.br está no ar, mas o deploy, o CMS e o caminho de publicação de matérias não foram mapeados. O passo do portal fica **PENDENTE** até a origem ser mapeada: gerar o Markdown e registrar como pronto-para-publicar, sem afirmar publicação ao vivo. Não alterar DNS, hospedagem ou repositório sem autorização. |
+| Arte oficial | **Recebida 03/12/2026:** logo Hora Política, JC e P30 em `assets-oficiais/`. Barra vigente: JC + P30. Marca-d'água separada ainda não enviada — usar logo em baixa opacidade até lá. Modelo padrão em `templates/modelo-padrao-arte.md`. |
+| Página do Facebook | **Verificada em 03/12/2026** após a conexão do Meta Business Manager. Página Hora Política gerenciada. **Nunca publicar notícias na conta pessoal de William Serra como substituto.** |
+| Destinos de publicação | Somente Página do Facebook do Hora Política e Instagram @horapoliticalitoralrs. Nunca @williamserra05 (Instagram/Threads) nem Facebook pessoal. |
+
+## Estrutura desta base
+
+```
+hora-politica/
+├── README.md                    # este arquivo
+├── MANUAL_SIMPLIFICADO.md       # versão curta do manual v1.0
+├── templates/
+│   ├── materia.md               # template de matéria do portal
+│   ├── legenda-social.md        # template de legenda sem URL externa
+│   └── arte-1080x1080.md        # especificação da arte + bloqueio visual
+├── estado/
+│   ├── log-slots.csv            # estado de cada slot (9/dia)
+│   ├── log-publicacoes.csv      # publicações confirmadas
+│   ├── dedup.json               # antiduplicação (URLs, títulos, hashes)
+│   └── README-estado.md         # como atualizar os logs
+└── docs/
+    ├── fluxo-slot.md            # passo a passo de um slot
+    └── sem-metricool.md         # nota: Metricool removido
+```
+
+## Regra de ouro
+
+**Não inventar fatos, falas, números, fontes ou imagens documentais.
+Se não houver notícia suficientemente verificada para um slot, HOLD e
+registre o motivo.**
