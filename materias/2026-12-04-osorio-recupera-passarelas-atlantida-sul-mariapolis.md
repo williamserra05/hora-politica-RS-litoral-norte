@@ -5,7 +5,7 @@ seoTitle: "Osório recupera 14 passarelas em Atlântida Sul e Mariápolis"
 seoDescription: "Prefeitura de Osório iniciou nesta semana a recuperação de 14 passarelas de acesso à praia em Atlântida Sul e Mariápolis, danificadas pelas ressacas."
 status: published
 date: "2026-12-04"
-publishAt: "2026-12-04T18:00"
+publishAt: "2026-12-04T22:00"
 category: cidades
 city: "Osório"
 author: "Redação Hora Política"
@@ -42,13 +42,35 @@ As informações são do Jornal Rota do Mar, com base em material da Assessoria 
 
 Osório, Atlântida Sul, Mariápolis, passarelas, Litoral Norte
 
-# LEGENDA
+# LEGENDA (padrão social v2.0 — duas legendas diferentes)
 
-Osório iniciou nesta semana a recuperação de 14 passarelas de acesso à praia em Atlântida Sul e Mariápolis. Seis ficam em Atlântida Sul e oito em Mariápolis. As estruturas foram danificadas pelas fortes ressacas do mar e os serviços são executados pela Secretaria Municipal de Obras.
+## Instagram (@horapoliticalitoralrs)
 
-Leia mais no Hora Política RS
+Osório recupera 14 passarelas de acesso à praia em Atlântida Sul e Mariápolis
 
-#Osório #AtlântidaSul #Mariápolis #LitoralNorte #HoraPolítica
+As estruturas foram danificadas pelas fortes ressacas do mar. Seis passarelas ficam em Atlântida Sul e oito em Mariápolis, e os serviços são executados pela Secretaria Municipal de Obras.
+
+Você usa as passarelas de Atlântida Sul ou de Mariápolis? Conta aqui 👇
+
+Matéria completa no link da bio e nos stories.
+
+#Osório #LitoralNorte #Obras #RioGrandeDoSul
+
+📸: Ascom PMO
+
+## Facebook (Página Hora Política)
+
+Osório inicia a recuperação de 14 passarelas de acesso à praia
+
+Seis ficam em Atlântida Sul e oito em Mariápolis. As estruturas foram danificadas pelas fortes ressacas do mar e os serviços são executados pela Secretaria Municipal de Obras. A Prefeitura não informou prazo para a conclusão dos trabalhos.
+
+Você costuma acessar a praia por Atlântida Sul ou por Mariápolis?
+
+Link da matéria no primeiro comentário 👇
+
+#Osório #LitoralNorte #Obras
+
+📸: Ascom PMO
 
 # SEO
 
